@@ -1,0 +1,27 @@
+# ⚠️ 包含 GitHub Personal Access Token，严禁提交
+tokens.json
+tokens.*.json
+
+# 本地真实案例（含具体人名，不公开）
+.local/
+.private/
+
+# 运行时生成的面试报告（examples/ 下的示例不受此规则影响）
+面试报告_*.md
+面试报告_*/
+!examples/**
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# IDE local
+.vscode/
+.idea/
+
+# 日志
+*.log

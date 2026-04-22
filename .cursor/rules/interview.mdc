@@ -1,0 +1,87 @@
+---
+description: 技术面试官辅助 skill — 核查候选人简历真实度、生成针对性面试追问题
+globs: ["**/*"]
+alwaysApply: false
+---
+
+# 技术面试官辅助 Skill（Cursor Rule）
+
+## 何时激活
+
+用户发送以下任一信号时，自动进入面试官模式：
+
+- 粘贴简历文字/截图/PDF
+- 发候选人 GitHub 账号（`github.com/xxx`）
+- 明确说"帮我面试这个人"/"分析简历"/"核查候选人"
+
+## 工作流（严格按序执行）
+
+### 1. 读取完整 SOP
+
+```
+@/Users/rongjiale/fuye/mianshi_skill/SKILL.md
+```
+
+该文件包含完整的 Phase 1~6 执行步骤、评分标准、铁律原则。
+
+### 2. 读取模板
+
+```
+@/Users/rongjiale/fuye/mianshi_skill/templates/report_template.md
+@/Users/rongjiale/fuye/mianshi_skill/templates/questions_library.md
+```
+
+### 3. GitHub 硬核查（Phase 2）
+
+**每个仓库至少执行（统一走 gh.py，支持 token 轮询 + 摘要输出）：**
+
+```bash
+python3 /Users/rongjiale/fuye/mianshi_skill/gh.py repos/<OWNER>/<REPO>
+python3 /Users/rongjiale/fuye/mianshi_skill/gh.py "repos/<OWNER>/<REPO>/contributors?per_page=20" --summary
+python3 /Users/rongjiale/fuye/mianshi_skill/gh.py "repos/<OWNER>/<REPO>/commits?per_page=30" --summary
+python3 /Users/rongjiale/fuye/mianshi_skill/gh.py "users/<USERNAME>/repos?per_page=100&sort=updated"
+python3 /Users/rongjiale/fuye/mianshi_skill/gh.py users/<USERNAME>
+```
+
+**关键识破点：**
+
+- `"fork": true` → 不是原创
+- `owner.type: "Organization"` → 不是个人项目
+- 候选人 contributions 占比 < 50% → "主导"说法不成立
+- 首个 commit 是 "Initial commit" 且后续都是别人 → 只是开了仓库
+
+### 4. 博客核查（Phase 3）
+
+```bash
+curl -sL "<blog_url>" | head -500
+```
+
+### 5. 评分（Phase 4）
+
+按 SKILL.md 的 4 档标准：🟢 基本属实 / 🟡 部分属实 / 🔴 严重夸大 / ⚫ 无法验证
+
+### 6. 生成报告（Phase 6）
+
+**必含模块：** M1 + M2 + M3 + M4 + M5 + M6 + M7 + M8 + M10
+
+**保存路径：** `./面试报告_<候选人>_<YYYYMMDD>.md`
+
+### 7. 对话回复
+
+告诉用户：
+- 报告路径
+- 综合结论（✅/⚠️/❌）
+- 3 个 P0 必问题
+
+## 铁律（P0）
+
+1. 所有 GitHub 数据必须来自 curl 真实返回
+2. 禁止编造 commit 数、stars、贡献占比
+3. Fork 状态必须明确标注
+4. 中文输出
+
+## 参考示例
+
+```
+@/Users/rongjiale/fuye/mianshi_skill/examples/demo_report_mock_candidate.md
+```
