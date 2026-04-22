@@ -24,11 +24,14 @@ read_file /Users/rongjiale/fuye/mianshi_skill/templates/questions_library.md
 ## Step 3：按 SOP 执行 Phase 1~6
 
 - **Phase 1**: 从用户输入提取简历信息（项目、GitHub、博客）
-- **Phase 2**: 对每个 GitHub 链接执行硬核查（`curl api.github.com`）
+  - **⚡ 关键：Phase 1.2 工作经历加权分析** —— 识别最新/最长的工作经历，定为"核查重点段"
+- **Phase 2**: 对每个 GitHub 链接执行硬核查（`gh.py`）
 - **Phase 3**: 对每个博客链接执行内容核查（`mcp4_fetch` 或 `curl -sL`）
 - **Phase 4**: 交叉验证 + 打分（🟢🟡🔴⚫）
 - **Phase 5**: 按题库生成 P0/P1/P2 追问题
-- **Phase 6**: 按模板生成 Markdown 报告
+  - **⚡ 关键：至少 70% 追问题围绕"核查重点段"**
+  - **必问**："你在 XX 公司遇到的最头疼问题？" + "如果让你再做一次 YY 项目，你会改什么？"
+- **Phase 6**: 按模板生成 Markdown 报告（含 M1.5 工作经历加权表）
 
 ## Step 4：保存报告
 
