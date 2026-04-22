@@ -66,4 +66,4 @@ python3 /Users/rongjiale/fuye/mianshi_skill/gh.py --check-tokens
 
 ---
 
-**铁律：** 所有数据来源必须是 curl 返回的真实值，禁止编造。
+**铁律：** 所有 GitHub 数据必须来自 `gh.py` 真实返回，博客数据走 `mcp4_fetch`/`curl`。禁止编造任何 commit 数、stars、贡献占比。

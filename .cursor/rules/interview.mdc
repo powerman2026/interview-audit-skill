@@ -82,7 +82,7 @@ curl -sL "<blog_url>" | head -500
 
 ## 铁律（P0）
 
-1. 所有 GitHub 数据必须来自 curl 真实返回
+1. 所有 GitHub 数据必须来自 `gh.py` 真实返回（博客数据走 `mcp4_fetch`/`curl`）
 2. 禁止编造 commit 数、stars、贡献占比
 3. Fork 状态必须明确标注
 4. 中文输出
